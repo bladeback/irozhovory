@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { 
   ArrowUp, ArrowDown, Trash2, Plus, Heading as HeadingIcon, 
   Quote as QuoteIcon, Image as ImageIcon, FileText, Check, 
@@ -27,6 +27,122 @@ export default function AdminBlockEditor({
   editorActiveTab, setEditorActiveTab, 
   previewDevice, setPreviewDevice 
 }) {
+  // Inline link inserter state — stores saved selection + per-context (excerpt or block id)
+  const [linkInput, setLinkInput] = useState({ visible: false, context: null, url: '' });
+  const savedSelectionRef = useRef(null);
+
+  const saveSelection = useCallback(() => {
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+      savedSelectionRef.current = sel.getRangeAt(0).cloneRange();
+      return true; // text is selected
+    }
+    savedSelectionRef.current = null;
+    return false; // nothing selected
+  }, []);
+
+  const openLinkInput = useCallback((context, e) => {
+    e.preventDefault();
+    const hasSelection = saveSelection();
+    if (!hasSelection) {
+      // Flash a hint on the button — nothing to do without selection
+      return;
+    }
+    setLinkInput({ visible: true, context, url: '' });
+  }, [saveSelection]);
+
+  const applyLink = useCallback((url) => {
+    const range = savedSelectionRef.current;
+    if (!url || !range || range.collapsed) {
+      cancelLink();
+      return;
+    }
+
+    const fullUrl = url.startsWith('http') ? url : 'https://' + url;
+
+    // Find the contenteditable container that owns this range
+    const container = range.commonAncestorContainer.nodeType === Node.TEXT_NODE
+      ? range.commonAncestorContainer.parentElement
+      : range.commonAncestorContainer;
+    const editableEl = container.closest('[contenteditable="true"]');
+
+    // Build the anchor element
+    const anchor = document.createElement('a');
+    anchor.href = fullUrl;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.color = 'var(--accent-cyan, #00b4d8)';
+    anchor.style.textDecoration = 'underline';
+
+    try {
+      // Wrap selected content inside the anchor — safest path
+      range.surroundContents(anchor);
+    } catch {
+      // Fallback: selection spans multiple elements (e.g. bold + normal text)
+      // Extract the fragment and put it inside anchor
+      anchor.appendChild(range.extractContents());
+      range.insertNode(anchor);
+    }
+
+    // Trigger native 'input' event so BlockContentEditable's onInput fires
+    // and updates the React block state with the new innerHTML
+    if (editableEl) {
+      editableEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    // Place cursor after the link
+    const newRange = document.createRange();
+    newRange.setStartAfter(anchor);
+    newRange.collapse(true);
+    const sel = window.getSelection();
+    if (sel) {
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+    }
+
+    setLinkInput({ visible: false, context: null, url: '' });
+    savedSelectionRef.current = null;
+  }, []);  // eslint-disable-line
+
+  const cancelLink = useCallback(() => {
+    setLinkInput({ visible: false, context: null, url: '' });
+    savedSelectionRef.current = null;
+  }, []);
+
+  // Inline URL input — appears inside the toolbar after clicking 🔗 Odkaz
+  const LinkInputInline = ({ context }) =>
+    linkInput.visible && linkInput.context === context ? (
+      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginLeft: '6px' }}>
+        <input
+          autoFocus
+          type="url"
+          placeholder="https://..."
+          value={linkInput.url}
+          onChange={(e) => setLinkInput(prev => ({ ...prev, url: e.target.value }))}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') { e.preventDefault(); applyLink(linkInput.url); }
+            if (e.key === 'Escape') cancelLink();
+          }}
+          style={{
+            fontSize: '11px', padding: '2px 6px', border: '1px solid var(--brand-color)',
+            borderRadius: '4px', outline: 'none', width: '160px',
+            background: 'var(--bg-secondary)', color: 'var(--text-primary)'
+          }}
+        />
+        <button
+          type="button"
+          onMouseDown={(e) => { e.preventDefault(); applyLink(linkInput.url); }}
+          style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '4px', border: 'none', background: 'var(--brand-color)', color: '#fff', cursor: 'pointer', fontWeight: '700' }}
+        >OK</button>
+        <button
+          type="button"
+          onMouseDown={(e) => { e.preventDefault(); cancelLink(); }}
+          style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}
+        >✕</button>
+      </div>
+    ) : null;
+
+
   return (
     <div className="admin-editor-split">
       {/* LEFT COLUMN: BLOCK EDITOR FORM */}
@@ -151,16 +267,11 @@ export default function AdminBlockEditor({
                   className="format-btn"
                   title="Vložit odkaz"
                   style={{ border: 'none', background: 'transparent', padding: '2px 6px', borderRadius: '3px', cursor: 'pointer', color: 'var(--text-primary)', fontSize: '11px' }}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    const url = prompt('Zadejte URL adresu odkazu:');
-                    if (url) {
-                      document.execCommand('createLink', false, url);
-                    }
-                  }}
+                  onMouseDown={(e) => openLinkInput('excerpt', e)}
                 >
                   🔗 Odkaz
                 </button>
+                <LinkInputInline context="excerpt" />
               </div>
               <BlockContentEditable
                 className="block-input contenteditable-editor"
@@ -229,16 +340,11 @@ export default function AdminBlockEditor({
                           className="format-btn"
                           title="Vložit odkaz"
                           style={{ border: 'none', background: 'transparent', padding: '2px 6px', borderRadius: '3px', cursor: 'pointer', color: 'var(--text-primary)', fontSize: '11px' }}
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            const url = prompt('Zadejte URL adresu odkazu:');
-                            if (url) {
-                              document.execCommand('createLink', false, url);
-                            }
-                          }}
+                          onMouseDown={(e) => openLinkInput(block.id, e)}
                         >
                           🔗 Odkaz
                         </button>
+                        <LinkInputInline context={block.id} />
                         
                         <div className="color-palette" style={{ display: 'flex', gap: '2px', borderLeft: '1px solid var(--border-color)', paddingLeft: '4px', marginLeft: '4px' }}>
                           {['#12131a', '#0284c7', '#0f766e', '#16a34a', '#dc2626'].map(color => (

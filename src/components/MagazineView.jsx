@@ -14,7 +14,7 @@ export default function MagazineView({
   return (
     <div className="magazine-layout">
       <div className="magazine-main-col">
-        <div className="ad-widget" style={{ marginBottom: '24px', padding: '12px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
+        <div className="promo-widget" style={{ marginBottom: '24px', padding: '12px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px' }}>
           <Search size={20} className="text-muted" />
           <input 
             type="text" 
@@ -101,16 +101,16 @@ export default function MagazineView({
 
       <div className="sidebar">
         {getBannersByPosition('sidebar-left').map(b => (
-          <div key={b.id} className="ad-widget">
-            <span className="ad-label">Doporučujeme / Reklama</span>
-            <a href={b.targetUrl} target="_blank" rel="noopener noreferrer" className="ad-banner-link">
-              <img src={b.imageUrl} alt={b.name} className="ad-banner-img" />
+          <div key={b.id} className="promo-widget">
+            <span className="promo-label">Doporučujeme / Reklama</span>
+            <a href={b.targetUrl} target="_blank" rel="noopener noreferrer" className="promo-banner-link">
+              <img src={b.imageUrl} alt={b.name} className="promo-banner-img" />
             </a>
           </div>
         ))}
 
-        <div className="ad-widget" style={{ background: 'var(--brand-gradient)', color: '#ffffff', border: 'none' }}>
-          <span className="ad-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Tištěná verze</span>
+        <div className="promo-widget" style={{ background: 'var(--brand-gradient)', color: '#ffffff', border: 'none' }}>
+          <span className="promo-label" style={{ color: 'rgba(255,255,255,0.7)' }}>Tištěná verze</span>
           <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', marginBottom: '12px' }}>Stáhněte si tištěný Magazín</h3>
           <p style={{ fontSize: '13px', marginBottom: '16px', opacity: '0.9' }}>Exkluzivní rozhovory a lokální reportáže přímo ve vašem prohlížeči v naší 3D listovací čtečce.</p>
           <button 
@@ -123,10 +123,10 @@ export default function MagazineView({
         </div>
 
         {getBannersByPosition('sidebar-right').map(b => (
-          <div key={b.id} className="ad-widget">
-            <span className="ad-label">Doporučujeme / Reklama</span>
-            <a href={b.targetUrl} target="_blank" rel="noopener noreferrer" className="ad-banner-link">
-              <img src={b.imageUrl} alt={b.name} className="ad-banner-img" />
+          <div key={b.id} className="promo-widget">
+            <span className="promo-label">Doporučujeme / Reklama</span>
+            <a href={b.targetUrl} target="_blank" rel="noopener noreferrer" className="promo-banner-link">
+              <img src={b.imageUrl} alt={b.name} className="promo-banner-img" />
             </a>
           </div>
         ))}

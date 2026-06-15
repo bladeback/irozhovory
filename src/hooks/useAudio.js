@@ -8,11 +8,13 @@ export default function useAudio() {
   const audioRef = useRef(null);
 
   useEffect(() => {
-    if (isPlaying && audioRef.current) {
+    if (isPlaying) {
       const interval = setInterval(() => {
-        const current = audioRef.current.currentTime;
-        const duration = audioRef.current.duration || 1;
-        setAudioProgress((current / duration) * 100);
+        if (audioRef.current) {
+          const current = audioRef.current.currentTime;
+          const duration = audioRef.current.duration || 1;
+          setAudioProgress((current / duration) * 100);
+        }
       }, 500);
       return () => clearInterval(interval);
     }

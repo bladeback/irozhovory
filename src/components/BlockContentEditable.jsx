@@ -4,7 +4,9 @@ export default function BlockContentEditable({ value, onChange, placeholder, cla
   const ref = useRef(null);
 
   useEffect(() => {
-    if (ref.current && ref.current.innerHTML !== value) {
+    // Only set innerHTML when the value changed externally (e.g. loading saved article).
+    // Skip if the element is currently focused (user is typing / link was just inserted).
+    if (ref.current && !ref.current.contains(document.activeElement) && ref.current.innerHTML !== (value || '')) {
       ref.current.innerHTML = value || '';
     }
   }, [value]);
@@ -19,6 +21,7 @@ export default function BlockContentEditable({ value, onChange, placeholder, cla
     <div
       ref={ref}
       contentEditable={true}
+      suppressContentEditableWarning={true}
       className={className}
       style={{
         outline: 'none',
@@ -34,8 +37,7 @@ export default function BlockContentEditable({ value, onChange, placeholder, cla
         ...style
       }}
       onInput={handleInput}
-      placeholder={placeholder}
-      dangerouslySetInnerHTML={{ __html: value || '' }}
+      data-placeholder={placeholder}
     />
   );
 }

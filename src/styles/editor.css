@@ -141,6 +141,13 @@
   font-family: inherit;
 }
 
+/* Placeholder for contenteditable (data-placeholder attribute) */
+[data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
 .block-input.header-input {
   font-family: var(--font-serif);
   font-size: 18px;
@@ -193,13 +200,13 @@
 }
 
 /* Visual Ad Placement Map */
-.ad-zone-visual-map {
+.promo-zone-visual-map {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 28px;
 }
 
-.ad-map-wireframe {
+.promo-map-wireframe {
   background-color: var(--bg-tertiary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -210,7 +217,7 @@
   height: 520px;
 }
 
-.ad-wire-top {
+.promo-wire-top {
   border: 2px dashed var(--text-muted);
   border-radius: 4px;
   height: 60px;
@@ -225,20 +232,20 @@
   transition: all 0.2s ease;
 }
 
-.ad-wire-top:hover, .ad-wire-top.selected {
+.promo-wire-top:hover, .promo-wire-top.selected {
   border-color: var(--brand-color);
   color: var(--brand-color);
   background-color: var(--brand-bg-hover);
 }
 
-.ad-wire-body {
+.promo-wire-body {
   flex-grow: 1;
   display: grid;
   grid-template-columns: 80px 1fr 80px;
   gap: 16px;
 }
 
-.ad-wire-sidebar {
+.promo-wire-sidebar {
   border: 2px dashed var(--text-muted);
   border-radius: 4px;
   display: flex;
@@ -254,13 +261,13 @@
   transition: all 0.2s ease;
 }
 
-.ad-wire-sidebar:hover, .ad-wire-sidebar.selected {
+.promo-wire-sidebar:hover, .promo-wire-sidebar.selected {
   border-color: var(--brand-color);
   color: var(--brand-color);
   background-color: var(--brand-bg-hover);
 }
 
-.ad-wire-content {
+.promo-wire-content {
   border: 1px solid var(--border-color);
   background-color: var(--bg-secondary);
   border-radius: 4px;
@@ -273,7 +280,7 @@
   font-size: 13px;
 }
 
-.ad-wire-inline {
+.promo-wire-inline {
   border: 2px dashed var(--text-muted);
   border-radius: 4px;
   height: 50px;
@@ -290,7 +297,7 @@
   transition: all 0.2s ease;
 }
 
-.ad-wire-inline:hover, .ad-wire-inline.selected {
+.promo-wire-inline:hover, .promo-wire-inline.selected {
   border-color: var(--brand-color);
   color: var(--brand-color);
   background-color: var(--brand-bg-hover);

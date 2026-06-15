@@ -12,19 +12,60 @@
     grid-template-columns: 1fr;
   }
   
-  .ad-zone-visual-map {
+  .promo-zone-visual-map {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .nav-container {
-    padding: 0 16px;
-    height: 70px;
+    padding: 10px 16px;
+    height: auto;
+    display: grid;
+    grid-template-areas: 
+      "logo controls"
+      "menu menu";
+    grid-template-columns: 1fr auto;
+    gap: 10px 8px;
   }
   
   .logo {
-    font-size: 20px;
+    grid-area: logo;
+    font-size: 19px;
+  }
+
+  .nav-controls {
+    grid-area: controls;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
+  }
+
+  .nav-menu {
+    grid-area: menu;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 30px;
+  }
+
+  .nav-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    flex-grow: 1;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  @media (max-width: 400px) {
+    .nav-btn {
+      padding: 6px 8px;
+      font-size: 11px;
+      gap: 3px;
+    }
   }
   
   .hero-grid {
@@ -47,7 +88,143 @@
   .player-right, .player-track-info {
     display: none;
   }
+
+  /* Main wrapper and categories bar padding */
+  .main-wrapper {
+    padding: 0 16px;
+    margin: 16px auto;
+  }
   
+  .categories-inner {
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  /* Hero grid mobile optimizations */
+  .hero-main-overlay {
+    padding: 20px;
+  }
+  
+  .hero-main-title {
+    font-size: 22px;
+  }
+  
+  .hero-sub-card {
+    height: 180px;
+    padding: 16px;
+  }
+  
+  .hero-sub-title {
+    font-size: 16px;
+  }
+
+  /* Article cards mobile optimizations */
+  .section-title {
+    font-size: 20px;
+    margin: 24px 0 16px;
+  }
+  
+  .card-img-wrapper {
+    height: 180px;
+  }
+  
+  .card-body {
+    padding: 16px;
+  }
+  
+  .card-title {
+    font-size: 18px;
+  }
+
+  /* Modal detail mobile responsiveness */
+  .modal-overlay {
+    padding: 12px;
+  }
+  
+  .modal-content {
+    max-height: 95vh;
+    border-radius: var(--radius-md);
+  }
+  
+  .detail-img-wrapper {
+    height: 240px;
+  }
+  
+  .detail-overlay {
+    padding: 20px 16px;
+  }
+  
+  .detail-title {
+    font-size: 24px;
+    margin-top: 6px;
+  }
+  
+  .detail-body {
+    padding: 24px 16px;
+  }
+  
+  .detail-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+  
+  .close-btn {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Sticky Audio Player mobile adjustments */
+  .audio-player-bar {
+    padding: 0 16px;
+    height: 80px;
+  }
+
+  /* Interactive PDF Reader mobile optimizations */
+  .book-container {
+    flex-direction: column;
+    height: 90%;
+  }
+  
+  .book-page {
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 20px;
+  }
+  
+  .book-page:last-child {
+    border-bottom: none;
+  }
+
+  .page-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .page-nav-arrow {
+    width: 40px;
+    height: 40px;
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .page-nav-arrow:hover {
+    transform: scale(1.05);
+  }
+
+  .page-nav-arrow.prev {
+    left: 16px;
+  }
+
+  .page-nav-arrow.next {
+    right: 16px;
+  }
+
   .admin-layout {
     grid-template-columns: 1fr;
   }
@@ -72,19 +249,5 @@
   
   .form-group.full-width {
     grid-column: span 1;
-  }
-  
-  .book-container {
-    flex-direction: column;
-    height: 90%;
-  }
-  
-  .book-page {
-    border-right: none;
-    border-bottom: 1px solid #e9ecef;
-  }
-  
-  .book-page:last-child {
-    border-bottom: none;
   }
 }

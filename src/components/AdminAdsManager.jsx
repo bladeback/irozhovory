@@ -9,34 +9,34 @@ export default function AdminAdsManager({
   banners, activeAd 
 }) {
   return (
-    <div className="ad-zone-visual-map">
+    <div className="promo-zone-visual-map">
       {/* LEFT PANEL: WIREFRAME */}
-      <div className="ad-map-wireframe">
+      <div className="promo-map-wireframe">
         <h4 style={{ fontWeight: '700', fontSize: '14px', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Schéma rozvržení webu</h4>
         
         <div 
-          className={`ad-wire-top ${selectedAdZone === 'top-header' ? 'selected' : ''}`}
+          className={`promo-wire-top ${selectedAdZone === 'top-header' ? 'selected' : ''}`}
           onClick={() => setSelectedAdZone('top-header')}
         >
           Zóna: Horní Megabanner (970x90)
           {banners.find(b => b.position === 'top-header')?.active && <span style={{ color: 'var(--accent-green)', marginLeft: '8px' }}>● Aktivní</span>}
         </div>
 
-        <div className="ad-wire-body">
+        <div className="promo-wire-body">
           <div 
-            className={`ad-wire-sidebar ${selectedAdZone === 'sidebar-left' ? 'selected' : ''}`}
+            className={`promo-wire-sidebar ${selectedAdZone === 'sidebar-left' ? 'selected' : ''}`}
             onClick={() => setSelectedAdZone('sidebar-left')}
           >
             Zóna: Levý Sidebar (300x600)
             {banners.find(b => b.position === 'sidebar-left')?.active && <span style={{ color: 'var(--accent-green)', marginTop: '4px' }}>●</span>}
           </div>
 
-          <div className="ad-wire-content">
+          <div className="promo-wire-content">
             <span style={{ fontWeight: '700', marginBottom: '8px' }}>Obsahová část webu</span>
             <span>(Články, kategorie, rozhovory)</span>
 
             <div 
-              className={`ad-wire-inline ${selectedAdZone === 'in-article' ? 'selected' : ''}`}
+              className={`promo-wire-inline ${selectedAdZone === 'in-article' ? 'selected' : ''}`}
               onClick={() => setSelectedAdZone('in-article')}
             >
               Zóna: Reklama uvnitř článku
@@ -45,7 +45,7 @@ export default function AdminAdsManager({
           </div>
 
           <div 
-            className={`ad-wire-sidebar ${selectedAdZone === 'sidebar-right' ? 'selected' : ''}`}
+            className={`promo-wire-sidebar ${selectedAdZone === 'sidebar-right' ? 'selected' : ''}`}
             onClick={() => setSelectedAdZone('sidebar-right')}
           >
             Zóna: Pravý Sidebar (300x600)
