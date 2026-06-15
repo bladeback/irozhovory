@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Explicit rules for AI Search engine robots
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.i-rozhovory.cz/sitemap.xml

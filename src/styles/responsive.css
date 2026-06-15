@@ -1,0 +1,90 @@
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .magazine-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .admin-editor-split {
+    grid-template-columns: 1fr;
+  }
+  
+  .ad-zone-visual-map {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 16px;
+    height: 70px;
+  }
+  
+  .logo {
+    font-size: 20px;
+  }
+  
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-main {
+    height: 320px;
+  }
+  
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .player-inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .player-right, .player-track-info {
+    display: none;
+  }
+  
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 0;
+    padding-bottom: 16px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  
+  .admin-menu-btn {
+    white-space: nowrap;
+    width: auto;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+  
+  .book-container {
+    flex-direction: column;
+    height: 90%;
+  }
+  
+  .book-page {
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .book-page:last-child {
+    border-bottom: none;
+  }
+}
